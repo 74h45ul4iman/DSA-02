@@ -1,0 +1,7 @@
+queue.enqueue(start); seen[start] = true
+while queue is not empty
+  cur = queue.dequeue()
+  if cur == goal: return path(cur)
+  for each neighbour n of cur (up, right, down, left)
+    if passable(n) and not seen[n]
+    seen[n] = true; came[n] = cur; queue.enqueue(n)

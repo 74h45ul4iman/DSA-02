@@ -1,0 +1,6 @@
+remember(m): if m.salience < minSalience: return false      (not significant)
+  if count < 24: slots[count] = m; count = count + 1; return true
+  worst = 0                       keep(m) = (recency(age) * wR + salience * wS) / (wR + wS)
+  for i in 1 .. count-1: if keep(slots[i]) < keep(slots[worst]) (tie: older): worst = i
+  if keep(m) <= keep(slots[worst]): return false            (the newcomer is worth least)
+  slots[worst] = m                                          (evict the least valuable)

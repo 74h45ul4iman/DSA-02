@@ -1,0 +1,7 @@
+push(x): a.append(x); i = n - 1
+  while i > 0
+    p = (i - 1) / 2; if a[i] is not before a[p]: stop
+    swap(a[i], a[p]); i = p             (sift up)
+pop(): top = a[0]; a[0] = a.last; i = 0
+  c = best child of i (2i+1 or 2i+2); if a[c] is not before a[i]: stop
+  swap(a[i], a[c]); i = c; repeat     (sift down)

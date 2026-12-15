@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "seed": 55,
+  "days": 180,
+  "pop": 80,
+  "regrowDays": 10,
+  "chosenBy": "p3run scan of seeds 1-60 (Phase 1.8): 16 thefts, 51 shares, 4 deaths, 76/80 alive, 3-event cause chain (Hunger -> Theft -> Theft) ending day 173",
+  "p3runStateHash": "0xc74289c7b4a14ad5"
+}

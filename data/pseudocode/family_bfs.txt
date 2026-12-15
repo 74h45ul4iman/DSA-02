@@ -1,0 +1,7 @@
+queue.enqueue((person, 0)); seen[person] = true
+while queue is not empty
+  (p, d) = queue.dequeue()
+  if d == maxDepth: continue
+  for q in (p.parent[0], p.parent[1])
+    if q is none: skip
+    if not seen[q]: seen[q] = true; output (q, d+1); queue.enqueue((q, d+1))

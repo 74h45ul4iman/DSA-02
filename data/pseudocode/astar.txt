@@ -1,0 +1,7 @@
+g[start] = 0; heap.push(start, h(start))
+while heap is not empty
+  cur = heap.popMin()      (lowest f = g + h, skip if stale)
+  if cur == goal: return path(cur)
+  for each neighbour n of cur (up, right, down, left)
+    g2 = g[cur] + cost(n)
+    if g2 < g[n]: g[n] = g2; came[n] = cur; heap.push(n, g2 + h(n))

@@ -1,0 +1,10 @@
+mergeSort(a, lo, hi): if hi - lo <= 1: return   (one element is sorted)
+  mid = (lo + hi) / 2; mergeSort(lo, mid); mergeSort(mid, hi); merge(lo, mid, hi)
+  merge: compare a[i] (left run) with a[j] (right run)
+    the smaller goes to out[k]; on a tie the LEFT one (stable)
+    one run is empty: copy the rest of the other; out[lo..hi) back into a
+heapSort(a): for start = n/2 - 1 down to 0: siftDown(start, n)   (build a max-heap)
+  for end = n - 1 down to 1: swap(a[0], a[end])   (the largest goes to its final place)
+    siftDown(0, end)   (repair the heap a[0 .. end))
+siftDown(root, end): child = the larger of a[2 root + 1], a[2 root + 2]
+  if a[root] < a[child]: swap them; root = child; repeat   else stop

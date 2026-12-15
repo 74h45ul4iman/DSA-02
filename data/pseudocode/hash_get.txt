@@ -1,0 +1,7 @@
+h = hash(key)
+b = h & (m - 1)            (m = bucket count, a power of 2)
+i = buckets[b]
+while i != -1
+  if entries[i].key == key: return entries[i].value   (hit)
+  i = entries[i].next       (next in the chain)
+return not found           (miss)

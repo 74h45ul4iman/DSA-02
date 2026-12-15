@@ -1,0 +1,5 @@
+for each action a
+  if not feasible(a): skip
+  score(a) = sum(weight * curve(value)) / sum(|weight|)
+  if score(a) > best: best = a
+keep the current action unless best wins by the margin

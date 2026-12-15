@@ -1,0 +1,9 @@
+{
+  "name": "Empire scenario",
+  "seed": 55,
+  "width": 96,
+  "height": 96,
+  "population": 200,
+  "politics": true,
+  "note": "GUI default since Phase 9. Kings, wars, science and territory on a 96x96 island. The graded demo (p3run --check, runner, unit tests) keeps using the 64x64 legacy world; --legacy reproduces it in the GUI."
+}

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "templates": [
+    {"name": "cooperative",     "greed": 25, "empathy": 75, "aggression": 25, "honesty": 70, "ambition": 40, "jealousy": 30, "loyalty": 70, "laziness": 35, "sociability": 70, "intelligence": 50, "foraging": 50, "fighting": 30},
+    {"name": "ambitious",       "greed": 55, "empathy": 40, "aggression": 45, "honesty": 50, "ambition": 85, "jealousy": 55, "loyalty": 40, "laziness": 20, "sociability": 65, "intelligence": 60, "foraging": 45, "fighting": 40},
+    {"name": "aggressive",      "greed": 55, "empathy": 25, "aggression": 85, "honesty": 40, "ambition": 55, "jealousy": 60, "loyalty": 45, "laziness": 40, "sociability": 40, "intelligence": 40, "foraging": 40, "fighting": 75},
+    {"name": "curious",         "greed": 35, "empathy": 55, "aggression": 25, "honesty": 65, "ambition": 55, "jealousy": 30, "loyalty": 50, "laziness": 35, "sociability": 60, "intelligence": 75, "foraging": 50, "fighting": 25},
+    {"name": "cautious",        "greed": 45, "empathy": 50, "aggression": 20, "honesty": 65, "ambition": 30, "jealousy": 40, "loyalty": 65, "laziness": 45, "sociability": 40, "intelligence": 55, "foraging": 55, "fighting": 25},
+    {"name": "manipulative",    "greed": 65, "empathy": 20, "aggression": 40, "honesty": 20, "ambition": 75, "jealousy": 55, "loyalty": 25, "laziness": 35, "sociability": 70, "intelligence": 80, "foraging": 35, "fighting": 30},
+    {"name": "compassionate",   "greed": 15, "empathy": 90, "aggression": 15, "honesty": 75, "ambition": 30, "jealousy": 20, "loyalty": 80, "laziness": 35, "sociability": 75, "intelligence": 50, "foraging": 45, "fighting": 20},
+    {"name": "disciplined",     "greed": 40, "empathy": 45, "aggression": 35, "honesty": 80, "ambition": 60, "jealousy": 30, "loyalty": 75, "laziness": 10, "sociability": 45, "intelligence": 60, "foraging": 60, "fighting": 45},
+    {"name": "lazy-genius",     "greed": 45, "empathy": 40, "aggression": 25, "honesty": 45, "ambition": 35, "jealousy": 35, "loyalty": 35, "laziness": 85, "sociability": 40, "intelligence": 90, "foraging": 30, "fighting": 20},
+    {"name": "greedy-hoarder",  "greed": 90, "empathy": 25, "aggression": 40, "honesty": 35, "ambition": 55, "jealousy": 60, "loyalty": 30, "laziness": 40, "sociability": 35, "intelligence": 50, "foraging": 55, "fighting": 35}
+  ]
+}

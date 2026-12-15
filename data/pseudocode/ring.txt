@@ -1,0 +1,5 @@
+push(x): s = (head + count) % capacity        (the next write slot)
+  slots[s] = x                                 (write)
+  if count == capacity: head = (head + 1) % capacity   (the oldest was overwritten)
+  else: count = count + 1
+at(i) = slots[(head + i) % capacity]         (i = 0 is the oldest)

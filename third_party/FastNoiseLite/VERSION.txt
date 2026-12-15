@@ -1,0 +1,2 @@
+FastNoiseLite, pinned to release tag v1.1.1 (github.com/Auburn/FastNoiseLite, Cpp/FastNoiseLite.h).
+MIT licence (LICENSE in this folder). Unmodified. Used ONLY by core/world/WorldGen (one-time terrain generation).

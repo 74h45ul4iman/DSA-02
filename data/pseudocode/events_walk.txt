@@ -1,0 +1,5 @@
+node = list.head
+while node != null
+  visit(node.value)          (an event id)
+  node = node.next
+done: node == null (past the tail)

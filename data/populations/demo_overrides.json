@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "overrides": [
+    {"id": 0, "name": "Brannock", "age": 41, "greed": 92, "honesty": 18, "empathy": 20, "ambition": 60, "inv": {"food": 12}},
+    {"id": 1, "name": "Veyra", "age": 38, "greed": 75, "honesty": 12, "ambition": 90, "intelligence": 80, "sociability": 75},
+    {"id": 2, "name": "Tilda", "age": 29, "sociability": 95, "honesty": 40, "jealousy": 70}
+  ]
+}

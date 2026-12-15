@@ -1,0 +1,6 @@
+nearby(c, r): x0..x1 = c.x-r .. c.x+r, y0..y1 = c.y-r .. c.y+r   (clamped to the map)
+  for each cell (cx, cy) from (x0/8, y0/8) to (x1/8, y1/8):   (visit: only the cells the square touches)
+    for each (id, pos) in bucket[cell]: if pos inside the square: out.add(id)
+  cost = cells touched + entries in them, not all n humans
+move(id, from, to): if cellOf(from) == cellOf(to): update pos in place
+  else: swap-remove from bucket[cellOf(from)]; append to bucket[cellOf(to)]

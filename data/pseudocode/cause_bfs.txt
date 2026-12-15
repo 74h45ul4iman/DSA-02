@@ -1,0 +1,7 @@
+queue.enqueue(event); visited[event] = true
+while queue is not empty
+  cur = queue.dequeue()
+  if cur has no causes: roots.add(cur); continue
+  for each cause c of cur   (in-edges of the cause graph)
+    if visited[c]: skip
+    visited[c] = true; queue.enqueue(c)

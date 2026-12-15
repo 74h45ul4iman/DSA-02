@@ -1,0 +1,7 @@
+find(x):
+  while parent[x] != x: x = parent[x]      # locate root
+  compress: parent[each visited] = root
+unite(a, b):
+  a = find(a); b = find(b)
+  if a == b: return
+  attach lower rank under higher; tie: rank++

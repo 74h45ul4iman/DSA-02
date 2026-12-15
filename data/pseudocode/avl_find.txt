@@ -1,0 +1,6 @@
+node = root
+while node != null
+  if key < node.key: node = node.left
+  else if key > node.key: node = node.right
+  else: return node          (found)
+return not found
