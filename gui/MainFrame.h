@@ -28,6 +28,7 @@ struct ShotOptions {
     int route[4] = {-1, -1, -1, -1};   // --route sx,sy,gx,gy: the Path view tiles
     int mouse[2] = {-1, -1};           // --mouse x,y: Lens-pane client point for hover shots (charts)
     int zoom = 0;                      // --zoom px: map tile size for the shot (8/16/24/32/48)
+    bool large = false;                // --large: large text on the right side
     int fire[3] = {-1, -1, 0};         // --fire x,y,day: God Mode StartFire on that tile on that day (shots)
     bool uitest = false;               // --uitest: drive the real message paths and log PASS/FAIL
     bool legacy = false;               // --legacy: the pinned 64x64 demo world (politics off)

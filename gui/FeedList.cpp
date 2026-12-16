@@ -17,16 +17,22 @@ END_MESSAGE_MAP()
 
 void CFeedList::attach(SimHost* host) {
     host_ = host;
-    font_.CreatePointFont(105, L"Segoe UI");
-    Gdiplus::FontFamily cascadia(L"Cascadia Mono");
-    monoFont_.CreatePointFont(95, cascadia.IsAvailable() ? L"Cascadia Mono" : L"Consolas");
-    SetFont(&font_);
+    setTextSize(1.0f);
     SetBkColor(theme::lBgRef);          // the feed lives in the light Lens pane now
     SetTextBkColor(theme::lBgRef);
     SetTextColor(theme::lTextRef);
     SetExtendedStyle(LVS_EX_FULLROWSELECT | LVS_EX_DOUBLEBUFFER | LVS_EX_INFOTIP);
     InsertColumn(0, L"Narrator", LVCFMT_LEFT, 600);
     SetWindowTheme(GetSafeHwnd(), L"Explorer", nullptr);   // light scroll bar: the log sits in the light pane
+}
+
+void CFeedList::setTextSize(float zoom) {
+    font_.DeleteObject();
+    monoFont_.DeleteObject();
+    font_.CreatePointFont((int)(105 * zoom), L"Segoe UI");
+    Gdiplus::FontFamily cascadia(L"Cascadia Mono");
+    monoFont_.CreatePointFont((int)(95 * zoom), cascadia.IsAvailable() ? L"Cascadia Mono" : L"Consolas");
+    SetFont(&font_);
 }
 
 const FeedItem* CFeedList::itemAt(int row) const {

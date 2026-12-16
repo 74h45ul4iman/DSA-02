@@ -47,7 +47,7 @@ void EmpiresView::draw(LensDraw& d, const RectF& area, const LensContext& c, int
     const float cw = (area.Width - 3 * 12) / (F > 0 ? F : 1);
     for (int f = 0; f < F; ++f) {
         const Faction& fa = p.factions[(size_t)f];
-        const RectF r(area.X + f * (cw + 12), area.Y, cw, 130);
+        const RectF r(area.X + f * (cw + 12), area.Y, cw, d.px(130));
         std::wstring txt = widen(fa.name) + L"\nking " + personLabel(*c.host, fa.king) +
                            L"\npop " + std::to_wstring(p.population(c.host->sim().humans(), f)) +
                            L" · land " + std::to_wstring(p.territory(f)) +
@@ -58,13 +58,13 @@ void EmpiresView::draw(LensDraw& d, const RectF& area, const LensContext& c, int
               fa.research % 100);
     }
     // the REAL union-find arrays over the first owned tiles (parent / rank), live
-    const float y = area.Y + 142;
-    d.text(L"UnionFind over owned tiles (parent / rank), live:", RectF(area.X, y, area.Width, 18), d.note.get(), theme::lText);
-    const int fit = (int)(area.Width / 42);              // wide enough for a whole tile number
+    const float y = area.Y + d.px(142);
+    d.text(L"UnionFind over owned tiles (parent / rank), live:", RectF(area.X, y, area.Width, d.px(18)), d.note.get(), theme::lText);
+    const int fit = (int)(area.Width / d.px(42));              // wide enough for a whole tile number
     int shown = 0;
     for (int i = 0; i < p.regions.size() && shown < fit; ++i) {
         if (!p.owner[(size_t)i]) continue;
-        const RectF r(area.X + shown * 42, y + 22, 38, 32);
+        const RectF r(area.X + shown * d.px(42), y + d.px(22), d.px(38), d.px(32));
         d.node(r, std::to_wstring(p.regions.parent(i)) + L"\n" + std::to_wstring(p.regions.rank(i)),
                NodeStyle::Visited, d.monoSmall.get());
         ++shown;
@@ -76,7 +76,7 @@ void EmpiresView::draw(LensDraw& d, const RectF& area, const LensContext& c, int
         d.text(std::wstring(L"step ") + std::to_wstring(step) + L": " + opName(o.kind) +
                L"  a=" + std::to_wstring(o.a) + L" b=" + std::to_wstring(o.b) +
                L"  (day " + std::to_wstring(o.tick) + L")",
-               RectF(area.X, y + 60, area.Width, 18), d.mono.get(), theme::lCurrent);
+               RectF(area.X, y + d.px(60), area.Width, d.px(18)), d.mono.get(), theme::lCurrent);
     }
 }
 

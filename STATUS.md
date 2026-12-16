@@ -1,10 +1,10 @@
 # STATUS: The God Experiment
-Last updated: 2026-12-16 by Claude Code   ·   Commit: see `git log -1` (Phase 17: fixes + usability), branch `usability-pass`, not pushed
+Last updated: 2026-12-16 by Claude Code   ·   Commit: see `git log -1` (Phase 17: fixes + usability), branch `usability-pass`, pull request asked for by Taha
 
 ## Now
 - Phase: 17 (fixes + usability, asked for by Taha) complete   ·   Task: none
 - State: DONE on Taha's PC, folder `Desktop\New folder\DSA-02`.
-- Build: green (MSVC v145, /W4 /utf-8, 0 warnings in our code)   ·   Tests: 169/169 (5,503,992 assertions), --uitest 24/24
+- Build: green (MSVC v145, /W4 /utf-8, 0 warnings in our code)   ·   Tests: 169/169 (5,503,992 assertions), --uitest 25/25
 - Last --shot: docs/screenshots/phase17/*.png (every view was shot and read at 1280x720; Home, Person, Wars, Actions also at 1536x816)
 - **Next step (exact):** Taha reviews branch `usability-pass`, then merge to `main`. Candidates: re-record the backup video (GUI changed), open the
   report .docx in Word, push this copy to a new repo/branch (nothing pushed; origin = original repo).
@@ -56,6 +56,9 @@ Last updated: 2026-12-16 by Claude Code   ·   Commit: see `git log -1` (Phase 1
       relation (world 55, day 365: 430 wars -> 5; empire worlds change after their first peace, legacy hashes do
       not); wars/empires pseudocode, README hash table and report population corrected, .docx rebuilt; Actions
       slots sit on a rectangle so none overlap. Taha wants NO added complexity: the whole program has to be explained in a presentation.
+- [x] Phase 17.2 (Taha: larger text on the right side, then done): A+ / A- buttons and the + / - keys switch
+      between normal and 125% text (diagrams, notes, pseudocode, story log). Diagram text grows only as far as
+      its boxes have room, so at the smallest window (1280x720) the diagrams stay about normal size.
 
 ## In progress / uncommitted work
 - none
@@ -131,14 +134,15 @@ Last updated: 2026-12-16 by Claude Code   ·   Commit: see `git log -1` (Phase 1
 - Configure: `cmake -B build -G "Visual Studio 18 2026" -A x64`   ·   Build: `cmake --build build --config Release`
 - Tests: `ctest --test-dir build -C Release` or `build\Release\tge_tests.exe`
 - Shot: `build\gui\Release\TheGodExperiment.exe --shot out.png --size 1280x720 --seed S --days N`
-  plus --select/--event/--view/--step/--find/--route/--mouse/--fire/--zoom
+  plus --select/--event/--view/--step/--find/--route/--mouse/--fire/--zoom/--large
 - Interaction test: `build\gui\Release\TheGodExperiment.exe --uitest` -> %TEMP%\tge_uitest.log
-  (24 stages, PASS/FAIL each; also runs from the unpacked dist zip)
+  (25 stages, PASS/FAIL each; also runs from the unpacked dist zip)
 - Release: `.\tools\package.ps1` -> dist\TheGodExperiment.zip (1.84 MB; smoke-tested from %TEMP%)
 - Report: `.\tools\md2docx.ps1` -> reports/TheGodExperiment_Report.docx (8 figures, ~4292 words)
 - Best Causes demo: `--seed 55 --days 180 --event 400 --view causes`
 
 ## Session log (newest first, one line each)
+- 2026-12-16 Claude Code: Phase 17.2: A+ / A- text size on the right side; 169 tests, 25 uitest stages.
 - 2026-12-16 Claude Code: Phase 17.1: lasting peace, corrected pseudocode/README/report, Actions layout; 169 tests.
 - 2026-12-16 Claude Code: Phase 17 for Taha: bug fixes, faster drawing, usability pass; 168 tests, 24 uitest stages, hashes unchanged.
 - 2026-12-15 Qwen Code: Phase 12 UX pass per Yasin (feed left->right, whitespace, tab subtexts, simpler Person); 167 tests + 22 uitest green; docx + zip rebuilt.

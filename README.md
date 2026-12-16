@@ -32,6 +32,7 @@ Press **F1** inside the program for a one-page guide.
 - **God Mode**: start a wildfire, add food, edit a person — all via commands, never direct mutation.
 - **New world** (Ctrl+N): type a world number (seed) or press "Surprise me". Ctrl+R restarts this one.
 - **Find a person** (F): any upper or lower case, the start of a name, or a number such as `#40`.
+- **Larger text** on the right side: `A+` (or the `+` key), and `A-` for the normal size.
 - **Save / load** the world (Ctrl+S / Ctrl+O), including the event history and civilization state.
 
 ## Build & run (Windows)
@@ -60,7 +61,7 @@ build\Release\p3run.exe --seed 55 --days 180           :: prints stateHash 0xc74
 Screenshot any view without opening a window:
 
 ```bat
-TheGodExperiment.exe --shot out.png --size 1280x720 --seed 55 --days 180 [--select ID] [--view NAME] [--zoom 8|16|24|32|48]
+TheGodExperiment.exe --shot out.png --size 1280x720 --seed 55 --days 180 [--select ID] [--view NAME] [--zoom 8|16|24|32|48] [--large]
 ```
 
 `--legacy` runs the pinned 64×64 demo world (politics off); the default is the 96×96 empire
@@ -84,7 +85,7 @@ scenario (200 people, kingdoms / kings / science / wars).
 ## Determinism & tests
 
 Single-threaded, integer sim state, own RNG streams, tie-breakers on every ordering. Tracing on/off
-produces identical results and the same state hash. 169 unit tests plus a 24-stage GUI interaction
+produces identical results and the same state hash. 169 unit tests plus a 25-stage GUI interaction
 suite (`--uitest`) that drives the real message paths.
 
 ## Credits & licence

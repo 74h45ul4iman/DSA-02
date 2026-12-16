@@ -9,7 +9,7 @@ enum class View : int { Home = 0, Person, Events, Family, Causes, Hash, Wealth, 
 // Lens pane control IDs (shared: LensPane handlers and the MainFrame --uitest harness).
 const UINT IDC_LENS_TABS = 34001;
 const UINT IDC_LBACK = 34010, IDC_LFWD = 34011, IDC_LFIRST = 34012, IDC_LPREV = 34013, IDC_LPLAY = 34014,
-           IDC_LNEXT = 34015, IDC_LLAST = 34016, IDC_LSPEED = 34017, IDC_LFIND = 34018;
+           IDC_LNEXT = 34015, IDC_LLAST = 34016, IDC_LSPEED = 34017, IDC_LFIND = 34018, IDC_LSMALLER = 34019, IDC_LLARGER = 34020;
 
 struct NavEntry {
     View view = View::Home;

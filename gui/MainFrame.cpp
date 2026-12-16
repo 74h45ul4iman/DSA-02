@@ -723,9 +723,14 @@ bool CMainFrame::runUiTest() {
     lens_.SetFocus();
     PostMessage(WM_KEYDOWN, VK_OEM_PLUS, 0);
     pump(60);
+    const bool grew = lens_.largeText();
     PostMessage(WM_KEYDOWN, VK_OEM_MINUS, 0);
     pump(60);
-    check(L"lens-zoom-keys", true);
+    check(L"lens-zoom-keys", grew && !lens_.largeText());
+    lcmd(IDC_LLARGER);
+    const bool large = lens_.largeText();
+    lcmd(IDC_LSMALLER);
+    check(L"text-size-buttons", large && !lens_.largeText());
 
     // the window must keep up at 20x: cost of one whole frame (days + both halves drawn), best of 12,
     // so other programs running on this PC do not decide the result
@@ -807,6 +812,7 @@ bool CMainFrame::takeShot(const ShotOptions& o) {
         select(actor, 2);                              // map follows; the Lens opens on the event below
         lens_.showEvent(actor, o.event);
     }
+    lens_.setLargeText(o.large);
     if (!o.view.empty()) lens_.openView(o.view);
     const bool animated = !o.find.empty() || o.route[0] >= 0;
     if (!o.find.empty()) lens_.findName(o.find);
