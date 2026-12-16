@@ -27,6 +27,7 @@ public:
 protected:
     afx_msg void OnCustomDraw(NMHDR* nm, LRESULT* result);
     afx_msg void OnGetDispInfo(NMHDR* nm, LRESULT* result);
+    afx_msg void OnInfoTip(NMHDR* nm, LRESULT* result);    // hover: the whole sentence, rows cut it off
     afx_msg void OnClick(NMHDR* nm, LRESULT* result);
     afx_msg void OnSize(UINT type, int cx, int cy);
     DECLARE_MESSAGE_MAP()

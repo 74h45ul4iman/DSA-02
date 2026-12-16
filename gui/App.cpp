@@ -76,6 +76,7 @@ BOOL CGodApp::InitInstance() {
         if (!ok) { std::fwprintf(stderr, L"shot failed\n"); }
         return FALSE;                                  // exit without a message loop
     }
+    frame->setLegacy(shot.legacy);                     // --legacy used to work for --shot only
     if (!frame->initWorld(seed)) {
         AfxMessageBox(widen("The world could not start: " + frame->lastError()).c_str(), MB_ICONERROR);
         return FALSE;

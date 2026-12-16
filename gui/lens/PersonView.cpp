@@ -22,7 +22,7 @@ void PersonView::draw(LensDraw& d, const RectF& area, const LensContext& c, int)
     const float lh = d.px(18);
 
     // ---- the record node (left) ----
-    const RectF rec(area.X, area.Y, area.Width * 0.52f, d.px(240));
+    const RectF rec(area.X, area.Y, area.Width * 0.52f, area.Height < d.px(240) ? area.Height - 2 : d.px(240));
     d.node(rec, L"", h.alive ? NodeStyle::Normal : NodeStyle::Empty, d.body.get());
     float x = rec.X + d.px(12), y = rec.Y + d.px(8);
     const float w = rec.Width - d.px(24);
@@ -47,7 +47,7 @@ void PersonView::draw(LensDraw& d, const RectF& area, const LensContext& c, int)
     y += d.px(4);
     auto row = [&](const wchar_t* label, const std::wstring& v) {
         d.text(label, RectF(x, y, d.px(64), lh), d.note.get(), theme::lDim);
-        d.text(v, RectF(x + d.px(64), y, w - d.px(64), lh), d.monoSmall.get(), theme::lText);
+        d.text(v, RectF(x + d.px(64), y, w - d.px(64), lh), d.note.get(), theme::lText);
         y += lh;
     };
     row(L"traits", L"greed " + std::to_wstring(h.greed) + L"  empathy " + std::to_wstring(h.empathy) +

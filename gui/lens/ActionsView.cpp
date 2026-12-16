@@ -120,9 +120,8 @@ void ActionsView::draw(LensDraw& d, const RectF& area, const LensContext& c, int
     d.text(mid, RectF(cx - rx + nodeW / 2, cy - d.px(36), 2 * rx - nodeW, d.px(72)), d.mono.get(), theme::lText,
            StringAlignmentCenter);
     if (resting)
-        d.text(L"Step the world one day (Step ⏭): one new write, next and head move on by one.",
-               RectF(area.X, area.Y + area.Height - d.px(18), area.Width, d.px(18)), d.note.get(), theme::lDim,
-               StringAlignmentCenter);
+        d.text(L"Press Step to add one more day.",
+               RectF(area.X, area.Y + area.Height - d.px(18), area.Width, d.px(18)), d.note.get(), theme::lDim);
 }
 
 std::wstring ActionsView::facts(const LensContext& c, int) const {
