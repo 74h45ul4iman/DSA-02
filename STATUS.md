@@ -4,7 +4,7 @@ Last updated: 2026-12-16 by Claude Code   ·   Commit: see `git log -1` (Phase 1
 ## Now
 - Phase: 17 (fixes + usability, asked for by Taha) complete   ·   Task: none
 - State: DONE on Taha's PC, folder `Desktop\New folder\DSA-02`.
-- Build: green (MSVC v145, /W4 /utf-8, 0 warnings in our code)   ·   Tests: 168/168 (5,503,987 assertions), --uitest 24/24
+- Build: green (MSVC v145, /W4 /utf-8, 0 warnings in our code)   ·   Tests: 169/169 (5,503,992 assertions), --uitest 24/24
 - Last --shot: docs/screenshots/phase17/*.png (every view was shot and read at 1280x720; Home, Person, Wars, Actions also at 1536x816)
 - **Next step (exact):** Taha reviews branch `usability-pass`, then merge to `main`. Candidates: re-record the backup video (GUI changed), open the
   report .docx in Word, push this copy to a new repo/branch (nothing pushed; origin = original repo).
@@ -51,6 +51,11 @@ Last updated: 2026-12-16 by Claude Code   ·   Commit: see `git log -1` (Phase 1
       70-90 ms -> about 20 ms. Usability: start.bat, day-0 welcome line, prompts on the map, F1 guide, New world
       dialog, Restart, forgiving Find, map zoom menu, full-sentence view help, hover details.
       Sim rules untouched: both pinned hashes unchanged.
+
+- [x] Phase 17.1 (Taha: keep it simple, small fixes only): peace now resets both kingdoms' weariness and their
+      relation (world 55, day 365: 430 wars -> 5; empire worlds change after their first peace, legacy hashes do
+      not); wars/empires pseudocode, README hash table and report population corrected, .docx rebuilt; Actions
+      slots sit on a rectangle so none overlap. Taha wants NO added complexity: the whole program has to be explained in a presentation.
 
 ## In progress / uncommitted work
 - none
@@ -134,6 +139,7 @@ Last updated: 2026-12-16 by Claude Code   ·   Commit: see `git log -1` (Phase 1
 - Best Causes demo: `--seed 55 --days 180 --event 400 --view causes`
 
 ## Session log (newest first, one line each)
+- 2026-12-16 Claude Code: Phase 17.1: lasting peace, corrected pseudocode/README/report, Actions layout; 169 tests.
 - 2026-12-16 Claude Code: Phase 17 for Taha: bug fixes, faster drawing, usability pass; 168 tests, 24 uitest stages, hashes unchanged.
 - 2026-12-15 Qwen Code: Phase 12 UX pass per Yasin (feed left->right, whitespace, tab subtexts, simpler Person); 167 tests + 22 uitest green; docx + zip rebuilt.
 - 2026-12-15 Qwen Code: Phases 9-11 empire expansion (Yasin go-ahead): 96x96/110 default world + settlement camera + de-crowd; gated civilization ISystem (kings/succession, science/tech, relations->wars->battles->conquest->peace); graded UnionFind + Lens Empires/Wars; map tint/crowns/fronts; 167 tests / 5,503,975 assertions; legacy demo hash + check 4/4 unchanged; 22 uitest green incl from zip; report addendum + docx + zip rebuilt.

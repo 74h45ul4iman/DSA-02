@@ -47,7 +47,7 @@ build\gui\Release\TheGodExperiment.exe
 Run the tests:
 
 ```bat
-build\Release\tge_tests.exe          :: 168 cases / 5,503,987 assertions
+build\Release\tge_tests.exe          :: 169 cases / 5,503,992 assertions
 ```
 
 Headless scenario / determinism checks:
@@ -73,7 +73,7 @@ scenario (200 people, kingdoms / kings / science / wars).
 | Dynamic array, linked list, ring buffer, stack, queue | core/dsa; event logs, action logs, nav |
 | Min-heap / max-heap | scheduler; "hungriest first" |
 | AVL tree | wealth ordering |
-| Hash table (open addressing) | name index |
+| Hash table (separate chaining) | name index |
 | BFS / Dijkstra / A* | path race on the tile map |
 | Reverse BFS on cause graph | "why did this happen" |
 | Family DAG traversal | family tree |
@@ -84,7 +84,7 @@ scenario (200 people, kingdoms / kings / science / wars).
 ## Determinism & tests
 
 Single-threaded, integer sim state, own RNG streams, tie-breakers on every ordering. Tracing on/off
-produces identical results and the same state hash. 168 unit tests plus a 24-stage GUI interaction
+produces identical results and the same state hash. 169 unit tests plus a 24-stage GUI interaction
 suite (`--uitest`) that drives the real message paths.
 
 ## Credits & licence
