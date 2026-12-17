@@ -4,7 +4,7 @@ Last updated: 2026-12-16 by Claude Code   ·   Commit: see `git log -1` (Phase 1
 ## Now
 - Phase: 17 (fixes + usability, asked for by Taha) complete   ·   Task: none
 - State: DONE on Taha's PC, folder `Desktop\New folder\DSA-02`.
-- Build: green (MSVC v145, /W4 /utf-8, 0 warnings in our code)   ·   Tests: 169/169 (5,503,992 assertions), --uitest 25/25
+- Build: green (MSVC v145, /W4 /utf-8, 0 warnings in our code)   ·   Tests: 169/169 (5,503,992 assertions), --uitest 24/25 (frame-time check fails while the PC is busy, see 17.3)
 - Last --shot: docs/screenshots/phase17/*.png (every view was shot and read at 1280x720; Home, Person, Wars, Actions also at 1536x816)
 - **Next step (exact):** Taha reviews branch `usability-pass`, then merge to `main`. Candidates: re-record the backup video (GUI changed), open the
   report .docx in Word, push this copy to a new repo/branch (nothing pushed; origin = original repo).
@@ -59,6 +59,10 @@ Last updated: 2026-12-16 by Claude Code   ·   Commit: see `git log -1` (Phase 1
 - [x] Phase 17.2 (Taha: larger text on the right side, then done): A+ / A- buttons and the + / - keys switch
       between normal and 125% text (diagrams, notes, pseudocode, story log). Diagram text grows only as far as
       its boxes have room, so at the smallest window (1280x720) the diagrams stay about normal size.
+- [x] Phase 17.3 (Taha: use the empty white space): diagrams grow with the window (scale = room / 589 x 258,
+      1x to 2x, in LensPane::render), the Person card fills the height, the tabs always take two rows.
+      --uitest 24/25: speed-20x-smooth failed on a busy PC (115-175 ms); the build before this one failed
+      the same way in alternating runs, so it is the load on the PC, not this change.
 
 ## In progress / uncommitted work
 - none
@@ -142,6 +146,7 @@ Last updated: 2026-12-16 by Claude Code   ·   Commit: see `git log -1` (Phase 1
 - Best Causes demo: `--seed 55 --days 180 --event 400 --view causes`
 
 ## Session log (newest first, one line each)
+- 2026-12-17 Claude Code: Phase 17.3: diagrams and Person stats fill the right side; 169 tests, hashes unchanged.
 - 2026-12-16 Claude Code: Phase 17.2: A+ / A- text size on the right side; 169 tests, 25 uitest stages.
 - 2026-12-16 Claude Code: Phase 17.1: lasting peace, corrected pseudocode/README/report, Actions layout; 169 tests.
 - 2026-12-16 Claude Code: Phase 17 for Taha: bug fixes, faster drawing, usability pass; 168 tests, 24 uitest stages, hashes unchanged.

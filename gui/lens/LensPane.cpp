@@ -502,6 +502,7 @@ void CLensPane::layout() {
             tabWidth_ = rc.Width();
             tabs_.MoveWindow(8, theme::headerH, rc.Width() - 16, 3 * theme::tabsH + 8);
             tabs_.DeleteAllItems();
+            tabs_.SetMinTabWidth(rc.Width() / 8);              // always two rows, so every subtext fits
             { int nt; const View* ct = curatedTabs(nt);
               for (int i = 0; i < nt; ++i) tabs_.InsertItem(i, tabLabel(ct[i])); }
             tabs_.SetCurSel(curatedIndex(cur_.view));
@@ -663,9 +664,10 @@ void CLensPane::render(CDC& dc, const CRect& rc) {
     const RectF area((REAL)diagram_.left, (REAL)diagram_.top, (REAL)diagram_.Width(), (REAL)diagram_.Height());
     if (host_ && host_->ready()) {
         g.SetClip(area);
-        // Boxes in a diagram would collide if their text outgrew the room, so it grows only as far as it fits.
+        // The diagram grows with its room: 589 x 258 is the space it needs at normal size. A+ does not push it
+        // further than that, because boxes would collide if their text outgrew them.
         const float fit = (std::min)(area.Width / 589.0f, area.Height / 258.0f);
-        LensDraw dd(g, zoom_ > 1.0f ? (std::min)(zoom_, fit) : 1.0f, mouse, hits_);
+        LensDraw dd(g, (std::max)(1.0f, (std::min)(fit, 2.0f)), mouse, hits_);
         view().draw(dd, area, c, step_);
         g.ResetClip();
         d.hovered = dd.hovered;
