@@ -63,6 +63,9 @@ Last updated: 2026-12-16 by Claude Code   ·   Commit: see `git log -1` (Phase 1
       1x to 2x, in LensPane::render), the Person card fills the height, the tabs always take two rows.
       --uitest 24/25: speed-20x-smooth failed on a busy PC (115-175 ms); the build before this one failed
       the same way in alternating runs, so it is the load on the PC, not this change.
+- [x] Phase 17.4 (Taha: an icon for the app and the demo): gui/app.ico (island under a sun, drawn by
+      tools/make_icon.ps1), embedded as IDI_APP and set on the window. Shortcuts with the icon (not in git,
+      absolute paths): DSA-02\The God Experiment.lnk and PRESENTATION\Start demo.lnk (seed 55, day 120).
 
 ## In progress / uncommitted work
 - none
@@ -146,6 +149,7 @@ Last updated: 2026-12-16 by Claude Code   ·   Commit: see `git log -1` (Phase 1
 - Best Causes demo: `--seed 55 --days 180 --event 400 --view causes`
 
 ## Session log (newest first, one line each)
+- 2026-12-23 Claude Code: Phase 17.4: program icon; demo hash at day 120 unchanged (0xf5fd5b386b397805).
 - 2026-12-17 Claude Code: Phase 17.3: diagrams and Person stats fill the right side; 169 tests, hashes unchanged.
 - 2026-12-16 Claude Code: Phase 17.2: A+ / A- text size on the right side; 169 tests, 25 uitest stages.
 - 2026-12-16 Claude Code: Phase 17.1: lasting peace, corrected pseudocode/README/report, Actions layout; 169 tests.

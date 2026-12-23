@@ -1,5 +1,6 @@
 // resource.h - ids of the dialog templates in TheGodExperiment.rc.
 #pragma once
+#define IDI_APP          1     // the program icon (gui/app.ico, drawn by tools/make_icon.ps1)
 #define IDD_ABOUT        100
 #define IDC_ABOUT_TEXT   1001
 #define IDD_GOD_EDIT     101

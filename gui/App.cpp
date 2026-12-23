@@ -13,6 +13,7 @@
 #include <cwchar>
 #include "Assets.h"
 #include "MainFrame.h"
+#include "resource.h"
 
 #pragma comment(linker, "\"/manifestdependency:type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' processorArchitecture='*' publicKeyToken='6595b64144ccf1df' language='*'\"")
 
@@ -69,6 +70,10 @@ BOOL CGodApp::InitInstance() {
     const CRect start(0, 0, shot.enabled ? shot.width : 1280, shot.enabled ? shot.height : 720);
     if (!frame->Create(nullptr, L"The God Experiment", WS_OVERLAPPEDWINDOW, start)) return FALSE;
     m_pMainWnd = frame;
+    // the icon in the title bar (small) and in the taskbar and Alt+Tab (large)
+    const int bigPx = ::GetSystemMetrics(SM_CXICON), smallPx = ::GetSystemMetrics(SM_CXSMICON);   // "small" is a Windows macro
+    frame->SetIcon((HICON)::LoadImage(AfxGetResourceHandle(), MAKEINTRESOURCE(IDI_APP), IMAGE_ICON, bigPx, bigPx, 0), TRUE);
+    frame->SetIcon((HICON)::LoadImage(AfxGetResourceHandle(), MAKEINTRESOURCE(IDI_APP), IMAGE_ICON, smallPx, smallPx, 0), FALSE);
 
     if (shot.enabled) {
         const bool ok = frame->takeShot(shot);

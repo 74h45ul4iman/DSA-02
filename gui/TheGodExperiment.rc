@@ -1,8 +1,10 @@
-// TheGodExperiment.rc - dialog templates (About, God Mode edit). Menus are built in code (CMenu) in MainFrame.cpp.
+// TheGodExperiment.rc - the program icon and the dialog templates (About, God Mode edit, New world, Quick guide). Menus are built in code (CMenu) in MainFrame.cpp.
 #include "resource.h"
 #include <afxres.h>
 
 LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+IDI_APP ICON "app.ico"     // lowest id: Explorer shows it for the .exe
 
 IDD_ABOUT DIALOGEX 0, 0, 300, 150
 STYLE DS_MODALFRAME | DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
