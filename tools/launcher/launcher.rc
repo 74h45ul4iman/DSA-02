@@ -1,0 +1,2 @@
+// launcher.rc - the program icon for the launchers (same file as the program uses).
+1 ICON "..\\..\\gui\\app.ico"

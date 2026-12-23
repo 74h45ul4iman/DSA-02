@@ -23,3 +23,4 @@ reports/*.log
 dist/
 
 .qwen/
+tools/launcher/out/
